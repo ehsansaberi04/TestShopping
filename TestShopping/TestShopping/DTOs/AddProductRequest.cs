@@ -8,7 +8,7 @@ public class AddProductRequest
     public string Name { get; set; }
     public string Code { get; set; }
     public string? Descrioption { get; set; }
-    public string IsActive { get; set; }
+    public bool IsActive { get; set; }
     public string? ImageAddress { get; set; }
     public List<ProductAttribute> ProductAttributes { get; set; }
 }

@@ -9,5 +9,5 @@ public class ProductAttribute
     public Product Product { get; set; }
     public Guid AttributeId { get; set; }
     public Attribute Attribute { get; set; }
-    private string value;
+    public string Value { get; set; } 
 }
