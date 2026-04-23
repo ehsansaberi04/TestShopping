@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using TestShopping.DTOs;
 
 namespace TestShopping.Model;
 
@@ -9,10 +10,4 @@ public class Attribute
     public ModelType ModelType { get; set; }
     public Guid ProductTypeId { get; set; }
     public ProductType ProductType { get; set; }
-}
-public enum ModelType
-{
-    String,
-    Int,
-    Bool
 }
