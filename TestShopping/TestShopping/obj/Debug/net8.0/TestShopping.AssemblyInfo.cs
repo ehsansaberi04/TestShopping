@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TestShopping")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b1de477c3864b3aa721bb43052585f3b86629a0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+92a80e0be6e4984f7d564c934aefbe18ee5145ad")]
 [assembly: System.Reflection.AssemblyProductAttribute("TestShopping")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TestShopping")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
