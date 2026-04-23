@@ -24,8 +24,8 @@ public class ProductController(IProductService productService) : ControllerBase
     }
     [HttpPost]
     public ActionResult AddAttribute(AddAttributeRequest request)
-    
-    {if (!(Request.Cookies.TryGetValue("Admin", out var value) && value == "PASS")) { return Unauthorized(); }
+    {
+        if (!(Request.Cookies.TryGetValue("Admin", out var value) && value == "PASS")) { return Unauthorized(); }
         try
         {
             var result = productService.AddAttribute(request);

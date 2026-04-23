@@ -5,16 +5,16 @@ namespace TestShopping.Controllers;
 
 [ApiController]
 [Route("[action]")]
-public class LoginController() : ControllerBase
+public class LoginController(IConfiguration configuration) : ControllerBase
 {
     [HttpGet]
     public ActionResult Login(string username, string password)
     {
         try
         {
-            if (username == "Admin" && password == "PASS")
+            if (username == configuration["adminName"] && password == configuration["adminPass"])
             {
-                Response.Cookies.Append("Admin", "PASS", new CookieOptions
+                Response.Cookies.Append(configuration["cookieName"], configuration["cookiePass"], new CookieOptions
                 {
                     HttpOnly = true,
                     Secure = true,
