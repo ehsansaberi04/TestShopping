@@ -1,4 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using TestShopping.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+string connectionString = "User ID=postgres;Password=postgres;Host=localhost;Port=5432;Database=TestShopping";
+builder.Services.AddDbContext<ApplicationDbContext>(optionsBuilder => optionsBuilder.UseNpgsql(connectionString));
+builder.Services.AddControllers();
+
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
