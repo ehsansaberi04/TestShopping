@@ -66,35 +66,4 @@ public class ProductController(IProductService productService) : ControllerBase
             return BadRequest(ex.Message);
         }
     }
-    
- 
-    
-    [HttpGet]
-    public ActionResult GetProductById(Guid productId)
-    {
-        if (Request.Cookies["Admin"] != "PASS") { return Unauthorized(); }
-        try
-        {
-            var result = productService.GetProductById(productId);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
-    }
-    [HttpPost]
-    public ActionResult AddProductAttributes(List<PAttrRequest> request)
-    {
-        if (Request.Cookies["Admin"] != "PASS") { return Unauthorized(); }
-        try
-        {
-            var result = productService.AddProductAttributes(request);
-            return Ok(result);
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
-    }
 }

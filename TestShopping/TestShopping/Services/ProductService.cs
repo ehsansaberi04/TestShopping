@@ -77,44 +77,17 @@ public class ProductService(ApplicationDbContext context) : IProductService
         };
         foreach (var pAttr in request.ProductAttributes)
         {
-            pAttr.Product = product;
-            context.ProductAttributes.Add(pAttr);
+            var productAttr = new ProductAttribute()
+            {
+                AttributeId = pAttr.AttributeId,
+                Value = pAttr.Value,
+                Product = product
+            };
+            context.ProductAttributes.Add(productAttr);
         }
 
         context.Products.Add(product);
         context.SaveChanges();
         return product;
-    }
-
-    public Product GetProductById(Guid productId)
-    {
-        var product = context.Products.Find(productId);
-        if (product == null)
-            return product;
-        throw new ArgumentException("دسته کالا نا معتبر است");
-    }
-
-    public string AddProductAttributes(List<PAttrRequest> request)
-    {
-        try
-        {
-            foreach (var pAttrDTO in request)
-            {
-                var PA = new ProductAttribute
-                {
-                    AttributeId = pAttrDTO.AttributeId,
-                    ProductId = pAttrDTO.ProductId,
-                    Value = pAttrDTO.Value
-                };
-                context.ProductAttributes.Add(PA);
-            }
-
-            context.SaveChanges();
-            return "ok";
-        }
-        catch (Exception e)
-        {
-            return e.Message;
-        }
     }
 }

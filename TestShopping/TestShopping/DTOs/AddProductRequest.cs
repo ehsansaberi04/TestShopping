@@ -10,5 +10,5 @@ public class AddProductRequest
     public string? Descrioption { get; set; }
     public bool IsActive { get; set; }
     public string? ImageAddress { get; set; }
-    public List<ProductAttribute> ProductAttributes { get; set; }
+    public List<PAttrRequest> ProductAttributes { get; set; }
 }
