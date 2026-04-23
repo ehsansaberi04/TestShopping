@@ -21,4 +21,11 @@ public class SearchService(ApplicationDbContext context) : ISearchService
     {
         return context.Products.Where(p => p.ProductTypeId == productTypeId);
     }
+
+    public IEnumerable<Product> GetProductsBySearch(Guid productTypeId,string searchTerm)
+    {
+        return context.Products
+            .Where(p => p.Name.Contains(searchTerm) 
+                        && (productTypeId == p.ProductTypeId || productTypeId == Guid.Empty));
+    }
 }

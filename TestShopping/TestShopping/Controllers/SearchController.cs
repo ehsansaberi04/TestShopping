@@ -46,4 +46,17 @@ public class SearchController(ISearchService searchService) : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+    [HttpGet]
+    public ActionResult GetProductBySearch(Guid productTypeId, string searchTerm)
+    {
+        try
+        {
+            var result = searchService.GetProductsBySearch(productTypeId, searchTerm);
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
 }

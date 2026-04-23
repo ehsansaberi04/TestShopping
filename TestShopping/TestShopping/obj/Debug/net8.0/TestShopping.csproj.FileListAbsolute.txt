@@ -103,3 +103,4 @@ D:\DotNet Projects\TestShopping\TestShopping\TestShopping\obj\Debug\net8.0\refin
 D:\DotNet Projects\TestShopping\TestShopping\TestShopping\obj\Debug\net8.0\TestShopping.pdb
 D:\DotNet Projects\TestShopping\TestShopping\TestShopping\obj\Debug\net8.0\TestShopping.genruntimeconfig.cache
 D:\DotNet Projects\TestShopping\TestShopping\TestShopping\obj\Debug\net8.0\ref\TestShopping.dll
+D:\DotNet Projects\TestShopping\TestShopping\TestShopping\obj\Debug\net8.0\TestShopping.sourcelink.json
