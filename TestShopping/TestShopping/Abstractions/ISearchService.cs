@@ -6,5 +6,5 @@ public interface ISearchService
 {
     public IEnumerable<ProductType> GetProductTypes();
     public IEnumerable<Product> GetProducts();
-    public IEnumerable<Product> GetProducts(Guid productTypeId);
+    public IEnumerable<Product> GetProductsByType(Guid productTypeId);
 }
