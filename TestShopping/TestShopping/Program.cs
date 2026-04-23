@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using TestShopping.Abstractions;
 using TestShopping.Data;
+using TestShopping.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,8 @@ builder.Services.AddSwaggerGen();
 string connectionString = "User ID=postgres;Password=postgres;Host=localhost;Port=5432;Database=TestShopping";
 builder.Services.AddDbContext<ApplicationDbContext>(optionsBuilder => 
     optionsBuilder.UseNpgsql(connectionString));
+
+builder.Services.AddScoped<IProductService, ProductService>();
 
 var app = builder.Build();
 
