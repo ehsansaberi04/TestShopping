@@ -14,7 +14,7 @@ public class LoginController() : ControllerBase
         {
             if (username == "Admin" && password == "PASS")
             {
-                Response.Cookies.Append("Admin", "Pass", new CookieOptions
+                Response.Cookies.Append("Admin", "PASS", new CookieOptions
                 {
                     HttpOnly = true,
                     Secure = true,

@@ -55,39 +55,74 @@ public class ProductService(ApplicationDbContext context) : IProductService
 
     public Product AddProduct(AddProductRequest request)
     {
-        var productType = context.ProductTypes.Find(request.ProductTypeId);
-        if (productType == null)
+        try
         {
-            throw new ArgumentException("دسته کالا نا معتبر است");
-        }
-
-        if (context.Products.Any(p => p.Name == request.Name && p.ProductTypeId == request.ProductTypeId))
-        {
-            throw new ArgumentException($"Product with name {request.Name} for {productType.Name} already exists");
-        }
-
-        var product = new Product
-        {
-            Name = request.Name,
-            Code = request.Code,
-            ProductType = productType,
-            Description = request.Descrioption,
-            IsActive = request.IsActive,
-            ImageAddress = request.ImageAddress,
-        };
-        foreach (var pAttr in request.ProductAttributes)
-        {
-            var productAttr = new ProductAttribute()
+            var productType = context.ProductTypes.Find(request.ProductTypeId);
+            if (productType == null)
             {
-                AttributeId = pAttr.AttributeId,
-                Value = pAttr.Value,
-                Product = product
-            };
-            context.ProductAttributes.Add(productAttr);
-        }
+                throw new ArgumentException("دسته کالا نا معتبر است");
+            }
 
-        context.Products.Add(product);
-        context.SaveChanges();
-        return product;
+            if (context.Products.Any(p => p.Name == request.Name && p.ProductTypeId == request.ProductTypeId))
+            {
+                throw new ArgumentException($"Product with name {request.Name} for {productType.Name} already exists");
+            }
+            var product = new Product
+            {
+                Name = request.Name,
+                Code = request.Code,
+                ProductType = productType,
+                Description = request.Descrioption,
+                IsActive = request.IsActive,
+                ImageAddress = request.ImageAddress,
+            };
+            context.Products.Add(product);
+            foreach (var pAttr in request.PAttrRequests)
+            {
+                var attr = context.Attributes.Find(pAttr.AttributeId);
+                if (attr == null)
+                {
+                    throw new AggregateException("اتریبیوت رو نداریم");
+                }
+
+                if (!isValueCurrect(pAttr))
+                    throw new Exception($"مقدار برای ویژگی {attr.Title} درست نیست");
+                var productAttr = new ProductAttribute()
+                {
+                    Attribute = attr,
+                    Value = pAttr.Value,
+                    Product = product
+                };
+                context.ProductAttributes.Add(productAttr);
+            }
+            context.SaveChanges();
+            return product;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+    }
+
+    private bool isValueCurrect(PAttrRequest pAttr)
+    {
+        var attribute = context.Attributes.Find(pAttr.AttributeId);
+        switch (attribute.ModelType)
+        {
+            case ModelType.String:
+                return true;
+            case ModelType.Int:
+                if(int.TryParse(pAttr.Value, out _))
+                    return true;
+                break;
+            case ModelType.Bool:
+                if (pAttr.Value == "true" || pAttr.Value == "false")
+                    return true;
+                break;
+            default:
+                return false;
+        }
+        return false;
     }
 }

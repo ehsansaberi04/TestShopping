@@ -11,7 +11,7 @@ public class ProductController(IProductService productService) : ControllerBase
     [HttpPost]
     public ActionResult AddProductType(string name)
     {
-        if (Request.Cookies["Admin"] != "PASS") { return Unauthorized(); }
+        if (!(Request.Cookies.TryGetValue("Admin", out var value) && value == "PASS")) { return Unauthorized(); }
         try
         {
             var result = productService.AddProductType(name);
@@ -24,8 +24,8 @@ public class ProductController(IProductService productService) : ControllerBase
     }
     [HttpPost]
     public ActionResult AddAttribute(AddAttributeRequest request)
-    {
-        if (Request.Cookies["Admin"] != "PASS") { return Unauthorized(); }
+    
+    {if (!(Request.Cookies.TryGetValue("Admin", out var value) && value == "PASS")) { return Unauthorized(); }
         try
         {
             var result = productService.AddAttribute(request);
@@ -41,7 +41,7 @@ public class ProductController(IProductService productService) : ControllerBase
     [HttpGet]
     public ActionResult GetAttributes(Guid productTypeId)
     {
-        if (Request.Cookies["Admin"] != "PASS") { return Unauthorized(); }
+        if (!(Request.Cookies.TryGetValue("Admin", out var value) && value == "PASS")) { return Unauthorized(); }
         try
         {
             var result = productService.GetAttributes(productTypeId);
@@ -55,7 +55,7 @@ public class ProductController(IProductService productService) : ControllerBase
     [HttpPost]
     public ActionResult AddProduct(AddProductRequest request)
     {
-        if (Request.Cookies["Admin"] != "PASS") { return Unauthorized(); }
+        if (!(Request.Cookies.TryGetValue("Admin", out var value) && value == "PASS")) { return Unauthorized(); }
         try
         {
             var result = productService.AddProduct(request);
